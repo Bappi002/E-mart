@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wholesale E-mart | Premium Store</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .product-card:hover { transform: translateY(-8px); transition: all 0.4s ease; }
+        .whatsapp-btn { background-color: #25D366; color: white; }
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="text-2xl font-black text-blue-600 tracking-tight uppercase">Wholesale<span class="text-gray-800">E-mart</span></div>
+            <div class="hidden md:flex space-x-6 font-semibold text-gray-600">
+                <a href="#cooling" class="hover:text-blue-600">Cooling</a>
+                <a href="#grooming" class="hover:text-blue-600">Grooming</a>
+                <a href="#appliances" class="hover:text-blue-600">Appliances</a>
+            </div>
+            <a href="tel:01970071703" class="font-bold text-green-600 border-2 border-green-600 px-4 py-1 rounded-full hover:bg-green-600 hover:text-white transition">
+                01970071703
+            </a>
+        </div>
+    </nav>
+
+    <div class="container mx-auto px-4 py-12">
+        
+        <h2 id="cooling" class="text-2xl font-bold text-gray-800 mb-8 border-l-4 border-blue-600 pl-4 uppercase">Cooling & Fans</h2>
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 mb-16" id="cooling-box"></div>
+
+        <h2 id="grooming" class="text-2xl font-bold text-gray-800 mb-8 border-l-4 border-blue-600 pl-4 uppercase">Personal Care & Grooming</h2>
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 mb-16" id="grooming-box"></div>
+
+        <h2 id="appliances" class="text-2xl font-bold text-gray-800 mb-8 border-l-4 border-blue-600 pl-4 uppercase">Home Appliances & Gadgets</h2>
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 mb-16" id="appliances-box"></div>
+
+    </div>
+
+    <script>
+        const products = [
+            // Cooling
+            { name: "Desktop Rechargeable Fan", model: "DP7827", price: 670, img: "IMG-20260414-WA0011.jpg", cat: "cooling" },
+            { name: "Desktop Fan Pro", model: "DP7826", price: 710, img: "IMG-20260414-WA0016.jpg", cat: "cooling" },
+            { name: "Portable Folding Fan", model: "KZ-F01", price: 800, img: "IMG-20260414-WA0017.jpg", cat: "cooling" },
+            { name: "Mini Desktop Fan", model: "USB-18", price: 600, img: "IMG-20260414-WA0018.jpg", cat: "cooling" },
+            { name: "Double Ended Spray Fan", model: "Premium", price: 1300, img: "IMG-20260414-WA0015.jpg", cat: "cooling" },
+            { name: "High Speed Fan", model: "Handheld", price: 460, img: "IMG-20260414-WA0023.jpg", cat: "cooling" },
+            { name: "Wall Mounted Fan", model: "Home", price: 1250, img: "IMG-20260414-WA0030.jpg", cat: "cooling" },
+
+            // Grooming
+            { name: "Kemei Professional", model: "KM-5017", price: 850, img: "IMG-20260414-WA0040.jpg", cat: "grooming" },
+            { name: "HTC Trimmer", model: "AT-1210", price: 510, img: "IMG-20260414-WA0007.jpg", cat: "grooming" },
+            { name: "Kemei Hair Clipper", model: "KM-1113", price: 990, img: "IMG-20260414-WA0008.jpg", cat: "grooming" },
+            { name: "Lady Shaver", model: "FIS-12", price: 670, img: "IMG-20260414-WA0012.jpg", cat: "grooming" },
+            { name: "Kemei 3-in-1", model: "KM-1213", price: 910, img: "IMG-20260414-WA0043.jpg", cat: "grooming" },
+            { name: "Kemei KM-263", model: "KM-263", price: 1080, img: "IMG-20260414-WA0042.jpg", cat: "grooming" },
+            { name: "Kemei KM-6833", model: "Purple", price: 770, img: "IMG-20260414-WA0041.jpg", cat: "grooming" },
+            { name: "Rozia Trimmer", model: "Professional", price: 750, img: "IMG-20260414-WA0035.jpg", cat: "grooming" },
+
+            // Appliances
+            { name: "Rozia Hair Dryer", model: "1800W", price: 820, img: "IMG-20260414-WA0036.jpg", cat: "appliances" },
+            { name: "Kemei Dryer", model: "WA0005", price: 850, img: "IMG-20260414-WA0005.jpg", cat: "appliances" },
+            { name: "Kemei Hair Dryer", model: "WA0006", price: 800, img: "IMG-20260414-WA0006.jpg", cat: "appliances" },
+            { name: "Royal Dry Iron", model: "Home", price: 730, img: "IMG-20260414-WA0031.jpg", cat: "appliances" },
+            { name: "Infrared Cooker", model: "5100", price: 5100, img: "IMG-20260414-WA0013.jpg", cat: "appliances" },
+            { name: "Sunstar Flash Light", model: "SS-103", price: 830, img: "IMG-20260414-WA0032.jpg", cat: "appliances" },
+            { name: "Lasercanon Light", model: "WA0034", price: 940, img: "IMG-20260414-WA0034.jpg", cat: "appliances" },
+            { name: "COB Work Light", model: "USB", price: 150, img: "IMG-20260414-WA0024.jpg", cat: "appliances" },
+            { name: "Maxell Battery", model: "CR 2032", price: 430, img: "IMG-20260414-WA0022.jpg", cat: "appliances" },
+            { name: "GP High Voltage", model: "27A", price: 30, img: "IMG-20260414-WA0027.jpg", cat: "appliances" },
+            { name: "Laser Pointer", model: "Green", price: 440, img: "IMG-20260414-WA0025.jpg", cat: "appliances" }
+        ];
+
+        function loadProducts() {
+            products.forEach(p => {
+                const card = `
+                    <div class="product-card bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden flex flex-col p-3">
+                        <img src="image/${p.img}" alt="${p.name}" class="w-full h-40 object-contain mb-4">
+                        <h3 class="text-xs font-bold text-gray-800 uppercase h-8 mb-1 leading-tight">${p.name}</h3>
+                        <p class="text-[10px] text-gray-500 mb-3 uppercase italic">Model: ${p.model}</p>
+                        <div class="mt-auto">
+                            <div class="text-blue-600 font-black text-base mb-3">${p.price} TK</div>
+                            <button onclick="sendOrder('${p.name}', '${p.model}', '${p.price}')" 
+                                class="whatsapp-btn w-full py-2 rounded-lg font-bold text-[10px] flex items-center justify-center gap-1 shadow-sm">
+                                <i class="fab fa-whatsapp"></i> ORDER NOW
+                            </button>
+                        </div>
+                    </div>
+                `;
+                document.getElementById(`${p.cat}-box`).innerHTML += card;
+            });
+        }
+
+        function sendOrder(name, model, price) {
+            const phone = "8801970071703";
+            const message = `*NEW ORDER*%0A*Product:* ${name}%0A*Model:* ${model}%0A*Price:* ${price} TK%0A%0APlease confirm my order.`;
+            window.open(`https://api.whatsapp.com/send?phone=${phone}&text=${message}`, '_blank');
+        }
+
+        window.onload = loadProducts;
+    </script>
+</body>
+</html>
